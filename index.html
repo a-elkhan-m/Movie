@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>КиноПоиск — фильмы и новинки</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🎬 КиноПоиск</h1>
+      <p>Новинки, популярное и поиск любого фильма</p>
+      <form id="searchForm">
+        <input id="searchInput" type="text"
+               placeholder="Например: Матрица или Inception" autocomplete="off">
+        <button class="search-btn" type="submit">Найти</button>
+      </form>
+    </header>
+
+    <!-- Главная: подборки -->
+    <main id="homeView">
+      <section class="collection">
+        <h2 class="collection-title">🔥 Сейчас в кино</h2>
+        <div class="row" id="nowPlayingRow"></div>
+      </section>
+
+      <section class="collection">
+        <h2 class="collection-title">⭐ Популярное</h2>
+        <div class="row" id="popularRow"></div>
+      </section>
+
+      <section class="collection">
+        <h2 class="collection-title">🏆 Топ рейтинга</h2>
+        <div class="row" id="topRatedRow"></div>
+      </section>
+    </main>
+
+    <!-- Результаты поиска -->
+    <section id="searchView" style="display:none">
+      <div id="searchStatus" class="status"></div>
+      <div id="searchGrid" class="grid"></div>
+      <div class="more-wrap" id="moreWrap" style="display:none">
+        <button class="more-btn" id="moreBtn">Показать ещё</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Модальное окно с деталями -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close" id="closeBtn" aria-label="Закрыть">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
